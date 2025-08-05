@@ -7,14 +7,7 @@
 
 import UIKit
 
-struct ShoppingItem {
-    var name: String
-    var quantity: Int
-    var note: String?
-    var isBought: Bool
-}
-
-class AddItemView: UIView {
+internal class AddItemView: UIView {
     
     private(set) lazy var containerView: UIView = {
         let view = UIView()
@@ -106,7 +99,7 @@ class AddItemView: UIView {
     }()
     
     private var quantity: Int = 1
-    var onAddTapped: ((ShoppingItem) -> Void)?
+    var onAddTapped: ((ShoppingItemModel) -> Void)?
     var onCloseTapped: (() -> Void)?
         
     override init(frame: CGRect) {
@@ -202,7 +195,7 @@ class AddItemView: UIView {
         let note = noteTextField.text?.isEmpty ?? true ? nil : noteTextField.text
         let isBought = boughtSwitch.isOn
         
-        let item = ShoppingItem(
+        let item = ShoppingItemModel(
             name: name,
             quantity: quantity,
             note: note,

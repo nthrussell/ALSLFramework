@@ -8,6 +8,25 @@
 import Foundation
 import Combine
 
-class ShoppingListViewModel {
+internal final class ShoppingListViewModel {
+    var storageService: ShoppingListStorageService
     
+    @Published var itemArray = [ShoppingItemModel]()
+    
+    init(storageService: ShoppingListStorageService = DefaultShoppingListStorageService()) {
+        self.storageService = storageService
+    }
+    
+    func getAllItems() throws {
+        let allData = try storageService.fetchAll()
+        itemArray = allData
+    }
+    
+    func saveItem(data: ShoppingItemModel) throws {
+        try storageService.saveData(data: data)
+    }
+    
+    func deleteItem(data: ShoppingItemModel) throws {
+        try storageService.deleteFromList(data: data)
+    }
 }

@@ -8,7 +8,7 @@
 import UIKit
 import Combine
 
-class ShoppingListView: UIView {
+internal class ShoppingListView: UIView {
     var viewModel: ShoppingListViewModel!
     
     private(set) lazy var searchBar:UISearchBar = {
@@ -64,7 +64,8 @@ class ShoppingListView: UIView {
 
 extension ShoppingListView: UITableViewDataSource {
     func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
-        return 10
+        guard let viewModel = viewModel else { return 0 }
+        return viewModel.itemArray.count
     }
     
     func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
@@ -73,6 +74,10 @@ extension ShoppingListView: UITableViewDataSource {
             for: indexPath
         ) as! ShoppingListCell
         
+        guard let viewModel = viewModel else { return cell }
+        let data = viewModel.itemArray[indexPath.row]
+        
+        cell.nameLabel.text = data.name
         
         return cell
     }

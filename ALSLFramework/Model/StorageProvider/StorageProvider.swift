@@ -7,11 +7,11 @@
 
 import CoreData
 
-enum StoreType {
+internal enum StoreType {
     case inMemory, persisted
 }
 
-class StorageProvider {
+internal class StorageProvider {
     var persistentContainer: NSPersistentContainer
     
     static var managedObjectModel: NSManagedObjectModel = {

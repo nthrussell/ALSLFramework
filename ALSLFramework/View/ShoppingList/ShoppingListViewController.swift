@@ -6,15 +6,22 @@
 //
 
 import UIKit
+import CoreData
 
-public class ShoppingListViewController: UIViewController {
-    var shoppingListView: ShoppingListView!
-    var viewModel: ShoppingListViewModel!
-    var addItemView: AddItemView!
+final class ShoppingListViewController: UIViewController {
+    private var shoppingListView: ShoppingListView!
+    private var viewModel: ShoppingListViewModel!
+    private var addItemView: AddItemView!
     
     public override func viewDidLoad() {
         super.viewDidLoad()
         setupNavigationBar()
+        
+        let didSaveNotification = NSManagedObjectContext.didSaveObjectsNotification
+        NotificationCenter.default.addObserver(self,
+                                               selector: #selector(getAllItems),
+                                               name: didSaveNotification,
+                                               object: nil)
     }
     
     public override func loadView() {
@@ -23,7 +30,11 @@ public class ShoppingListViewController: UIViewController {
         self.view = shoppingListView
     }
     
-    public func setupNavigationBar() {
+    public override func viewDidAppear(_ animated: Bool) {
+        getAllItems()
+    }
+    
+    private func setupNavigationBar() {
         navigationItem.title = "Shopping List"
         
         let addButton = UIBarButtonItem(
@@ -39,6 +50,17 @@ public class ShoppingListViewController: UIViewController {
         showAddItemView()
     }
     
+    @objc private func getAllItems() {
+        do {
+            try viewModel.getAllItems()
+            shoppingListView.tableView.reloadData()
+        } catch {
+            print("Could not getAllItems: \(error)")
+        }
+    }
+}
+
+extension ShoppingListViewController {
     private func showAddItemView() {
         addItemView = AddItemView()
         guard let addItemView = addItemView else { return }
@@ -84,10 +106,19 @@ public class ShoppingListViewController: UIViewController {
         }
     }
     
-    private func handleAddItem(item: ShoppingItem) {
-        print("name:\(item.name), quantity:\(item.quantity), note:\(item.note ?? ""), isBought:\(item.isBought)")
-        
-        shoppingListView.tableView.reloadData()
+    private func handleAddItem(item: ShoppingItemModel) {
+        do {
+            try viewModel.saveItem(data: item)
+        } catch {
+            print("Could not save item: \(error)")
+        }
+    }
+}
+
+extension ShoppingListViewController: ShoppingListFactoryProtocol {
+    public func present(from parent: UIViewController) {
+        let navController = UINavigationController(rootViewController: self)
+        parent.present(navController, animated: true)
     }
 }
 

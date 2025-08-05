@@ -7,7 +7,7 @@
 
 import UIKit
 
-class ShoppingListCell: UITableViewCell {
+internal class ShoppingListCell: UITableViewCell {
     static let identifier = "\(ShoppingListCell.self)"
     
     private(set) lazy var cellContainerView: UIView = {

@@ -17,6 +17,10 @@
 		84113CA72E42093600344A17 /* ShoppingListViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 84113CA62E42093400344A17 /* ShoppingListViewModel.swift */; };
 		84113CA92E42099400344A17 /* ShoppingListCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = 84113CA82E42098A00344A17 /* ShoppingListCell.swift */; };
 		84113CB72E421FE800344A17 /* AddItemView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 84113CB62E421FE400344A17 /* AddItemView.swift */; };
+		84113CBA2E424B0400344A17 /* ShoppingItemModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 84113CB92E424AFD00344A17 /* ShoppingItemModel.swift */; };
+		84113CBD2E424C2600344A17 /* ShoppingListStorageService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 84113CBC2E424C1C00344A17 /* ShoppingListStorageService.swift */; };
+		84113CBF2E424DC700344A17 /* ModelEntityMapProtocol.swift in Sources */ = {isa = PBXBuildFile; fileRef = 84113CBE2E424DC600344A17 /* ModelEntityMapProtocol.swift */; };
+		84113CDF2E425CED00344A17 /* ShoppingListFactory.swift in Sources */ = {isa = PBXBuildFile; fileRef = 84113CDE2E425CEB00344A17 /* ShoppingListFactory.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -41,6 +45,10 @@
 		84113CA62E42093400344A17 /* ShoppingListViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShoppingListViewModel.swift; sourceTree = "<group>"; };
 		84113CA82E42098A00344A17 /* ShoppingListCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShoppingListCell.swift; sourceTree = "<group>"; };
 		84113CB62E421FE400344A17 /* AddItemView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AddItemView.swift; sourceTree = "<group>"; };
+		84113CB92E424AFD00344A17 /* ShoppingItemModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShoppingItemModel.swift; sourceTree = "<group>"; };
+		84113CBC2E424C1C00344A17 /* ShoppingListStorageService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShoppingListStorageService.swift; sourceTree = "<group>"; };
+		84113CBE2E424DC600344A17 /* ModelEntityMapProtocol.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ModelEntityMapProtocol.swift; sourceTree = "<group>"; };
+		84113CDE2E425CEB00344A17 /* ShoppingListFactory.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShoppingListFactory.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -83,6 +91,7 @@
 		84113C942E41F0F700344A17 /* ALSLFramework */ = {
 			isa = PBXGroup;
 			children = (
+				84113CDD2E425CE200344A17 /* Public Acess */,
 				84113C9C2E41F11300344A17 /* Model */,
 				84113C9B2E41F10A00344A17 /* View */,
 				84113C9A2E41F10000344A17 /* ViewModel */,
@@ -120,6 +129,8 @@
 		84113C9C2E41F11300344A17 /* Model */ = {
 			isa = PBXGroup;
 			children = (
+				84113CB82E424AF500344A17 /* Data Model */,
+				84113CBB2E424C0400344A17 /* Services */,
 				84113C9D2E41F8A500344A17 /* StorageProvider */,
 			);
 			path = Model;
@@ -157,6 +168,31 @@
 				84113CB62E421FE400344A17 /* AddItemView.swift */,
 			);
 			path = "Common Views";
+			sourceTree = "<group>";
+		};
+		84113CB82E424AF500344A17 /* Data Model */ = {
+			isa = PBXGroup;
+			children = (
+				84113CB92E424AFD00344A17 /* ShoppingItemModel.swift */,
+				84113CBE2E424DC600344A17 /* ModelEntityMapProtocol.swift */,
+			);
+			path = "Data Model";
+			sourceTree = "<group>";
+		};
+		84113CBB2E424C0400344A17 /* Services */ = {
+			isa = PBXGroup;
+			children = (
+				84113CBC2E424C1C00344A17 /* ShoppingListStorageService.swift */,
+			);
+			path = Services;
+			sourceTree = "<group>";
+		};
+		84113CDD2E425CE200344A17 /* Public Acess */ = {
+			isa = PBXGroup;
+			children = (
+				84113CDE2E425CEB00344A17 /* ShoppingListFactory.swift */,
+			);
+			path = "Public Acess";
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -278,6 +314,10 @@
 				84113C9F2E41F8AF00344A17 /* StorageProvider.swift in Sources */,
 				84113CA32E41F99C00344A17 /* SLDataModel.xcdatamodeld in Sources */,
 				84113C962E41F0F700344A17 /* ShoppingListViewController.swift in Sources */,
+				84113CBD2E424C2600344A17 /* ShoppingListStorageService.swift in Sources */,
+				84113CBA2E424B0400344A17 /* ShoppingItemModel.swift in Sources */,
+				84113CDF2E425CED00344A17 /* ShoppingListFactory.swift in Sources */,
+				84113CBF2E424DC700344A17 /* ModelEntityMapProtocol.swift in Sources */,
 				84113CA52E4208AD00344A17 /* ShoppingListView.swift in Sources */,
 				84113CB72E421FE800344A17 /* AddItemView.swift in Sources */,
 			);
