@@ -13,4 +13,5 @@ internal protocol ModelEntityMapProtocol {
 
     func mapToEntity(_ context: NSManagedObjectContext) -> EntityType
     static func mapFromEntity(_ entity: EntityType) -> Self
+    func updateEntity(_ entity: EntityType)
 }

@@ -9,7 +9,6 @@ import UIKit
 import Combine
 
 internal class ShoppingListView: UIView {
-    var viewModel: ShoppingListViewModel!
     
     private(set) lazy var searchBar:UISearchBar = {
         let searchbar = UISearchBar()
@@ -27,7 +26,9 @@ internal class ShoppingListView: UIView {
         tableView.translatesAutoresizingMaskIntoConstraints = false
         return tableView
     }()
-
+    
+    var viewModel: ShoppingListViewModel!
+    var onTapEdit: ((ShoppingItemModel) -> Void)?
     
     init(frame: CGRect = .zero, viewModel: ShoppingListViewModel) {
         self.viewModel = viewModel
@@ -78,6 +79,10 @@ extension ShoppingListView: UITableViewDataSource {
         let data = viewModel.itemArray[indexPath.row]
         
         cell.nameLabel.text = data.name
+        cell.quantityLabel.text = "Qty: \(data.quantity)"
+        cell.noteLabel.text = data.note ?? ""
+        cell.timeLabel.text = data.formattedDate
+        cell.switchButton.isOn = data.isBought
         
         return cell
     }
@@ -85,8 +90,42 @@ extension ShoppingListView: UITableViewDataSource {
 
 extension ShoppingListView: UITableViewDelegate {
     func tableView(_ tableView: UITableView, heightForRowAt indexPath: IndexPath) -> CGFloat {
-        return 50
+        return 130
     }
+    
+    func tableView(_ tableView: UITableView, trailingSwipeActionsConfigurationForRowAt indexPath: IndexPath) -> UISwipeActionsConfiguration? {
+        
+        let delete = UIContextualAction(style: .destructive, title: "Delete") { [weak self] (_, _, completion) in
+            self?.deleteItem(at: indexPath)
+            completion(true)
+        }
+        
+        let edit = UIContextualAction(style: .normal, title: "Edit") { [weak self] (_, _, completion) in
+            self?.editItem(at: indexPath)
+            completion(true)
+        }
+        edit.backgroundColor = .systemBlue
+        
+        return UISwipeActionsConfiguration(actions: [delete, edit])
+    }
+    
+    private func deleteItem(at indexPath: IndexPath) {
+        guard let viewModel = viewModel else { return }
+        let data = viewModel.itemArray[indexPath.row]
+
+        do {
+            try viewModel.deleteItem(data: data)
+        } catch {
+            print("Deleting data error: \(error)")
+        }
+    }
+    
+    private func editItem(at indexPath: IndexPath) {
+        guard let viewModel = viewModel else { return }
+        let data = viewModel.itemArray[indexPath.row]
+        onTapEdit?(data)
+    }
+    
 }
 
 extension ShoppingListView: UISearchBarDelegate {

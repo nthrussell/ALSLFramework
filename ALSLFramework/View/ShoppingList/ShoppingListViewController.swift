@@ -27,6 +27,11 @@ final class ShoppingListViewController: UIViewController {
     public override func loadView() {
         viewModel = ShoppingListViewModel()
         shoppingListView = ShoppingListView(viewModel: viewModel)
+        shoppingListView.onTapEdit = { [weak self] item in
+            guard let self = self else { return }
+            showAddItemView(with: item)
+        }
+        
         self.view = shoppingListView
     }
     
@@ -47,7 +52,7 @@ final class ShoppingListViewController: UIViewController {
     }
     
     @objc private func addButtonTapped() {
-        showAddItemView()
+        showAddItemView(with: nil)
     }
     
     @objc private func getAllItems() {
@@ -61,12 +66,20 @@ final class ShoppingListViewController: UIViewController {
 }
 
 extension ShoppingListViewController {
-    private func showAddItemView() {
+    private func showAddItemView(with item: ShoppingItemModel?) {
         addItemView = AddItemView()
         guard let addItemView = addItemView else { return }
         addItemView.translatesAutoresizingMaskIntoConstraints = false
         
         view.addSubview(addItemView)
+        
+        if let item = item {
+            addItemView.nameTextField.text = item.name
+            addItemView.quantityLabel.text = "Quantity: \(item.quantity)"
+            addItemView.noteTextField.text = item.note
+            addItemView.boughtSwitch.isOn = item.isBought
+            addItemView.buyingDate = item.buyingDate ?? Date()
+        }
         
         NSLayoutConstraint.activate([
             addItemView.centerXAnchor.constraint(equalTo: view.centerXAnchor),
@@ -75,10 +88,15 @@ extension ShoppingListViewController {
             addItemView.heightAnchor.constraint(equalToConstant: 300)
         ])
         
-        addItemView.onAddTapped = { [weak self] item in
+        addItemView.onAddTapped = { [weak self] newItem in
             guard let self = self else { return }
             dismissAddItemView()
-            handleAddItem(item: item)
+
+            if let oldItem = item {
+                handleUpdateItem(oldItem: oldItem, newItem: newItem)
+            } else {
+                handleAddItem(item: newItem)
+            }
         }
         
         addItemView.onCloseTapped = { [weak self] in
@@ -113,6 +131,16 @@ extension ShoppingListViewController {
             print("Could not save item: \(error)")
         }
     }
+    
+    private func handleUpdateItem(oldItem: ShoppingItemModel, newItem: ShoppingItemModel) {
+        print("update item clicked")
+        do {
+            try viewModel.updateItem(oldData: oldItem, newData: newItem)
+        } catch {
+            print("Could not update item: \(error)")
+        }
+    }
+
 }
 
 extension ShoppingListViewController: ShoppingListFactoryProtocol {

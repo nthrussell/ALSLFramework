@@ -98,6 +98,8 @@ internal class AddItemView: UIView {
         return stackView
     }()
     
+    var buyingDate: Date = Date()
+    
     private var quantity: Int = 1
     var onAddTapped: ((ShoppingItemModel) -> Void)?
     var onCloseTapped: (() -> Void)?
@@ -199,7 +201,8 @@ internal class AddItemView: UIView {
             name: name,
             quantity: quantity,
             note: note,
-            isBought: isBought
+            isBought: isBought,
+            buyingDate: buyingDate
         )
         onAddTapped?(item)
     }

@@ -26,6 +26,10 @@ internal final class ShoppingListViewModel {
         try storageService.saveData(data: data)
     }
     
+    func updateItem(oldData: ShoppingItemModel, newData: ShoppingItemModel) throws {
+        try storageService.updateData(oldData: oldData, newData: newData)
+    }
+    
     func deleteItem(data: ShoppingItemModel) throws {
         try storageService.deleteFromList(data: data)
     }

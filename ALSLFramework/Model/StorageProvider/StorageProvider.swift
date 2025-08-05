@@ -11,11 +11,17 @@ internal enum StoreType {
     case inMemory, persisted
 }
 
+internal enum StorageError: Error {
+    case itemNotFound
+    case fetchError(Error)
+    case saveFailed(Error)
+}
+
 internal class StorageProvider {
     var persistentContainer: NSPersistentContainer
     
     static var managedObjectModel: NSManagedObjectModel = {
-       let bundle = Bundle(for: StorageProvider.self)
+        let bundle = Bundle(for: StorageProvider.self)
         guard let url = bundle.url(forResource: "SLDataModel", withExtension: "momd") else {
             fatalError("Failed to find SLDataModel.momd")
         }
@@ -43,14 +49,45 @@ internal class StorageProvider {
 }
 
 extension StorageProvider {
-    func saveContext() {
+    func checkIfExists(name: String) throws -> Bool {
+        let fetchRequest: NSFetchRequest<ShoppingList> = ShoppingList.fetchRequest()
+        fetchRequest.predicate = NSPredicate(format: "name == %@", name)
+        
+        let data = try? persistentContainer.viewContext.fetch(fetchRequest)
+        guard let item = data, item.count > 0 else { return false }
+        let ifExists = item.first?.name == name
+        return ifExists
+    }
+}
+
+extension StorageProvider {
+    func fetchFirstItem(byName name: String) -> ShoppingList? {
+        let fetchRequest: NSFetchRequest<ShoppingList> = ShoppingList.fetchRequest()
+        fetchRequest.predicate = NSPredicate(format: "name == %@", name)
+        fetchRequest.fetchLimit = 1
+        
+        do {
+            let results = try persistentContainer.viewContext.fetch(fetchRequest)
+            return results.first
+        } catch {
+            debugPrint("CoreData fetchShoppingList error: \(error)")
+            return nil
+        }
+    }
+}
+
+extension StorageProvider {
+    func saveContext() throws {
+        guard persistentContainer.viewContext.hasChanges else { return }
         do {
             try persistentContainer.viewContext.save()
         } catch {
             persistentContainer.viewContext.rollback()
+            throw StorageError.saveFailed(error)
         }
     }
 }
+
 
 extension StorageProvider {
     func getAllData() -> [ShoppingList] {
@@ -72,11 +109,11 @@ extension StorageProvider {
             let fetchRequest: NSFetchRequest<ShoppingList> = ShoppingList.fetchRequest()
             fetchRequest.predicate = NSPredicate(format: "name == %@", name)
             
-            let pokemonsDetails = try persistentContainer.viewContext.fetch(fetchRequest)
-            for pokemon in pokemonsDetails {
-                persistentContainer.viewContext.delete(pokemon)
+            let items = try persistentContainer.viewContext.fetch(fetchRequest)
+            for item in items {
+                persistentContainer.viewContext.delete(item)
             }
-            saveContext()
+            try saveContext()
         } catch {
             debugPrint("CoreData Delete Error:\(error)")
         }
