@@ -132,12 +132,12 @@ internal class ShoppingListView: UIView {
 }
 
 extension ShoppingListView {
-    @objc private func boughtSwitchValueChanged(_ sender: UISwitch) {
+    @objc func boughtSwitchValueChanged(_ sender: UISwitch) {
         let switchState = sender.isOn
         viewModel?.showPurchasedItems = switchState
     }
     
-    @objc private func sortSwitchValueChanged(_ sender: UISwitch) {
+    @objc func sortSwitchValueChanged(_ sender: UISwitch) {
         let switchState = sender.isOn
         viewModel?.sortAscending = switchState
     }
