@@ -34,11 +34,11 @@ extension HTTPClient {
         let request = try requestbuilder.makeRequest(from: endpoint)
         let data = try await download.httpData(for: request)
         
-        Logger.logRequest(with: request, for: "\(T.self)")
-        Logger.logJSON(from: data, prefix: "\(T.self)")
+        //Logger.logRequest(with: request, for: "\(T.self)")
+        //Logger.logJSON(from: data, prefix: "\(T.self)")
 
         let decodedData: T = try decoder.decode(from: data)
-        Logger.logDecodedJSON(from: decodedData, prefix: "\(T.self)")
+        //Logger.logDecodedJSON(from: decodedData, prefix: "\(T.self)")
         
         return decodedData
     }
