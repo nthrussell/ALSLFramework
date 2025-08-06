@@ -38,6 +38,7 @@
 		84429C862E43910600E3F73C /* MockRepository.swift in Sources */ = {isa = PBXBuildFile; fileRef = 84429C852E43910500E3F73C /* MockRepository.swift */; };
 		84429C882E43944B00E3F73C /* ShoppingListViewTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 84429C872E43944A00E3F73C /* ShoppingListViewTests.swift */; };
 		84429C8A2E439A9200E3F73C /* README.docc in Sources */ = {isa = PBXBuildFile; fileRef = 84429C892E439A9200E3F73C /* README.docc */; };
+		84429C932E43A98100E3F73C /* DESIGN_DOC.docc in Sources */ = {isa = PBXBuildFile; fileRef = 84429C922E43A98100E3F73C /* DESIGN_DOC.docc */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -83,6 +84,7 @@
 		84429C852E43910500E3F73C /* MockRepository.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MockRepository.swift; sourceTree = "<group>"; };
 		84429C872E43944A00E3F73C /* ShoppingListViewTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShoppingListViewTests.swift; sourceTree = "<group>"; };
 		84429C892E439A9200E3F73C /* README.docc */ = {isa = PBXFileReference; lastKnownFileType = folder.documentationcatalog; path = README.docc; sourceTree = "<group>"; };
+		84429C922E43A98100E3F73C /* DESIGN_DOC.docc */ = {isa = PBXFileReference; lastKnownFileType = folder.documentationcatalog; path = DESIGN_DOC.docc; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -132,6 +134,7 @@
 				84113C9A2E41F10000344A17 /* ViewModel */,
 				84113CA02E41F8E100344A17 /* Resources */,
 				84429C892E439A9200E3F73C /* README.docc */,
+				84429C922E43A98100E3F73C /* DESIGN_DOC.docc */,
 			);
 			path = ALSLFramework;
 			sourceTree = "<group>";
@@ -400,6 +403,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				84429C752E436B7600E3F73C /* RequestBuilder.swift in Sources */,
+				84429C932E43A98100E3F73C /* DESIGN_DOC.docc in Sources */,
 				84429C662E436A9E00E3F73C /* Endpoint.swift in Sources */,
 				84429C6D2E436B0E00E3F73C /* Constants.swift in Sources */,
 				84113CA92E42099400344A17 /* ShoppingListCell.swift in Sources */,
