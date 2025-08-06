@@ -13,10 +13,28 @@ internal final class ShoppingListViewModel {
     
     @Published var itemArray = [ShoppingItemModel]()
     @Published var showPurchasedItems = false
+    @Published var searchText: String = ""
     
     var displayedItems: [ShoppingItemModel] {
-        return showPurchasedItems ? itemArray : itemArray.filter { !$0.isBought }
+        let filteredItems = showPurchasedItems ? itemArray : itemArray.filter { !$0.isBought }
+        
+        guard !searchText.isEmpty else { return filteredItems }
+        
+        let searchLowercased = searchText.lowercased()
+        return filteredItems.filter {
+            $0.name.lowercased().contains(searchLowercased) ||
+            ($0.note?.lowercased().contains(searchLowercased) ?? false)
+        }
     }
+    
+    var reloadPublisher: AnyPublisher<Void, Never> {
+        Publishers.CombineLatest($showPurchasedItems, $searchText)
+            .map { _ in () } 
+            .eraseToAnyPublisher()
+    }
+    
+    var cancellable = Set<AnyCancellable>()
+    
     
     init(storageService: ShoppingListStorageService = DefaultShoppingListStorageService()) {
         self.storageService = storageService

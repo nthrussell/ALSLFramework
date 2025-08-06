@@ -61,7 +61,7 @@ internal class ShoppingListView: UIView {
         addSubview(tableView)
         
         setupLayout()
-        observePurchasedItems()
+        reloadPublisher()
     }
     
     required init?(coder: NSCoder) {
@@ -104,8 +104,8 @@ extension ShoppingListView {
         viewModel?.showPurchasedItems = switchState
     }
     
-    func observePurchasedItems() {
-        viewModel?.$showPurchasedItems
+    func reloadPublisher() {
+        viewModel?.reloadPublisher
             .receive(on: DispatchQueue.main)
             .sink { [weak self] _ in
                 self?.tableView.reloadData()
@@ -180,8 +180,18 @@ extension ShoppingListView: UITableViewDelegate {
 }
 
 extension ShoppingListView: UISearchBarDelegate {
-    func searchBar(_ searchBar: UISearchBar, textDidChange textSearched: String) {
-        
+    func searchBar(_ searchBar: UISearchBar, textDidChange searchText: String) {
+        viewModel?.searchText = searchText
+    }
+    
+    func searchBarSearchButtonClicked(_ searchBar: UISearchBar) {
+        searchBar.resignFirstResponder()
+    }
+    
+    func searchBarCancelButtonClicked(_ searchBar: UISearchBar) {
+        searchBar.text = ""
+        viewModel?.searchText = ""
+        searchBar.resignFirstResponder()
     }
 }
 
