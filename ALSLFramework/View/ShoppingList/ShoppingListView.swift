@@ -162,7 +162,7 @@ extension ShoppingListView: UITableViewDelegate {
     
     private func deleteItem(at indexPath: IndexPath) {
         guard let viewModel = viewModel else { return }
-        let data = viewModel.itemArray[indexPath.row]
+        let data = viewModel.displayedItems[indexPath.row]
 
         do {
             try viewModel.deleteItem(data: data)
@@ -173,7 +173,7 @@ extension ShoppingListView: UITableViewDelegate {
     
     private func editItem(at indexPath: IndexPath) {
         guard let viewModel = viewModel else { return }
-        let data = viewModel.itemArray[indexPath.row]
+        let data = viewModel.displayedItems[indexPath.row]
         onTapEdit?(data)
     }
     
