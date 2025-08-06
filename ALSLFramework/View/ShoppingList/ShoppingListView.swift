@@ -205,7 +205,7 @@ extension ShoppingListView: UITableViewDelegate {
         do {
             try viewModel.deleteItem(data: data)
         } catch {
-            print("Deleting data error: \(error)")
+            Logger.log("Deleting data error: \(error)")
         }
     }
     

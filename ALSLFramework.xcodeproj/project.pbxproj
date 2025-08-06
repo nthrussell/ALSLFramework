@@ -21,6 +21,17 @@
 		84113CBD2E424C2600344A17 /* ShoppingListStorageService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 84113CBC2E424C1C00344A17 /* ShoppingListStorageService.swift */; };
 		84113CBF2E424DC700344A17 /* ModelEntityMapProtocol.swift in Sources */ = {isa = PBXBuildFile; fileRef = 84113CBE2E424DC600344A17 /* ModelEntityMapProtocol.swift */; };
 		84113CDF2E425CED00344A17 /* ShoppingListFactory.swift in Sources */ = {isa = PBXBuildFile; fileRef = 84113CDE2E425CEB00344A17 /* ShoppingListFactory.swift */; };
+		84429C642E436A8C00E3F73C /* HTTPMethod.swift in Sources */ = {isa = PBXBuildFile; fileRef = 84429C632E436A8B00E3F73C /* HTTPMethod.swift */; };
+		84429C662E436A9E00E3F73C /* Endpoint.swift in Sources */ = {isa = PBXBuildFile; fileRef = 84429C652E436A9D00E3F73C /* Endpoint.swift */; };
+		84429C682E436AB500E3F73C /* APIError.swift in Sources */ = {isa = PBXBuildFile; fileRef = 84429C672E436AAE00E3F73C /* APIError.swift */; };
+		84429C6A2E436AE000E3F73C /* JSONDecoder+Extension.swift in Sources */ = {isa = PBXBuildFile; fileRef = 84429C692E436ADF00E3F73C /* JSONDecoder+Extension.swift */; };
+		84429C6D2E436B0E00E3F73C /* Constants.swift in Sources */ = {isa = PBXBuildFile; fileRef = 84429C6C2E436B0C00E3F73C /* Constants.swift */; };
+		84429C6F2E436B2E00E3F73C /* Logger.swift in Sources */ = {isa = PBXBuildFile; fileRef = 84429C6E2E436B2D00E3F73C /* Logger.swift */; };
+		84429C712E436B4C00E3F73C /* HTTPClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = 84429C702E436B4B00E3F73C /* HTTPClient.swift */; };
+		84429C732E436B5E00E3F73C /* HTTPDataDownloader.swift in Sources */ = {isa = PBXBuildFile; fileRef = 84429C722E436B5D00E3F73C /* HTTPDataDownloader.swift */; };
+		84429C752E436B7600E3F73C /* RequestBuilder.swift in Sources */ = {isa = PBXBuildFile; fileRef = 84429C742E436B7500E3F73C /* RequestBuilder.swift */; };
+		84429C782E436C5200E3F73C /* ShoppingListRouter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 84429C772E436C4A00E3F73C /* ShoppingListRouter.swift */; };
+		84429C7A2E436DAE00E3F73C /* ShoppingListAPIService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 84429C792E436DA400E3F73C /* ShoppingListAPIService.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -49,6 +60,17 @@
 		84113CBC2E424C1C00344A17 /* ShoppingListStorageService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShoppingListStorageService.swift; sourceTree = "<group>"; };
 		84113CBE2E424DC600344A17 /* ModelEntityMapProtocol.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ModelEntityMapProtocol.swift; sourceTree = "<group>"; };
 		84113CDE2E425CEB00344A17 /* ShoppingListFactory.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShoppingListFactory.swift; sourceTree = "<group>"; };
+		84429C632E436A8B00E3F73C /* HTTPMethod.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HTTPMethod.swift; sourceTree = "<group>"; };
+		84429C652E436A9D00E3F73C /* Endpoint.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Endpoint.swift; sourceTree = "<group>"; };
+		84429C672E436AAE00E3F73C /* APIError.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = APIError.swift; sourceTree = "<group>"; };
+		84429C692E436ADF00E3F73C /* JSONDecoder+Extension.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "JSONDecoder+Extension.swift"; sourceTree = "<group>"; };
+		84429C6C2E436B0C00E3F73C /* Constants.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Constants.swift; sourceTree = "<group>"; };
+		84429C6E2E436B2D00E3F73C /* Logger.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Logger.swift; sourceTree = "<group>"; };
+		84429C702E436B4B00E3F73C /* HTTPClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HTTPClient.swift; sourceTree = "<group>"; };
+		84429C722E436B5D00E3F73C /* HTTPDataDownloader.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HTTPDataDownloader.swift; sourceTree = "<group>"; };
+		84429C742E436B7500E3F73C /* RequestBuilder.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RequestBuilder.swift; sourceTree = "<group>"; };
+		84429C772E436C4A00E3F73C /* ShoppingListRouter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShoppingListRouter.swift; sourceTree = "<group>"; };
+		84429C792E436DA400E3F73C /* ShoppingListAPIService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShoppingListAPIService.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -91,6 +113,7 @@
 		84113C942E41F0F700344A17 /* ALSLFramework */ = {
 			isa = PBXGroup;
 			children = (
+				84429C6B2E436AF800E3F73C /* App */,
 				84113CDD2E425CE200344A17 /* Public Acess */,
 				84113C9C2E41F11300344A17 /* Model */,
 				84113C9B2E41F10A00344A17 /* View */,
@@ -132,6 +155,8 @@
 				84113CB82E424AF500344A17 /* Data Model */,
 				84113CBB2E424C0400344A17 /* Services */,
 				84113C9D2E41F8A500344A17 /* StorageProvider */,
+				84429C762E436BE200E3F73C /* Router */,
+				84429C612E436A4F00E3F73C /* HTTPClient */,
 			);
 			path = Model;
 			sourceTree = "<group>";
@@ -183,6 +208,7 @@
 			isa = PBXGroup;
 			children = (
 				84113CBC2E424C1C00344A17 /* ShoppingListStorageService.swift */,
+				84429C792E436DA400E3F73C /* ShoppingListAPIService.swift */,
 			);
 			path = Services;
 			sourceTree = "<group>";
@@ -193,6 +219,45 @@
 				84113CDE2E425CEB00344A17 /* ShoppingListFactory.swift */,
 			);
 			path = "Public Acess";
+			sourceTree = "<group>";
+		};
+		84429C612E436A4F00E3F73C /* HTTPClient */ = {
+			isa = PBXGroup;
+			children = (
+				84429C622E436A7F00E3F73C /* Base */,
+				84429C742E436B7500E3F73C /* RequestBuilder.swift */,
+				84429C722E436B5D00E3F73C /* HTTPDataDownloader.swift */,
+				84429C702E436B4B00E3F73C /* HTTPClient.swift */,
+				84429C692E436ADF00E3F73C /* JSONDecoder+Extension.swift */,
+			);
+			path = HTTPClient;
+			sourceTree = "<group>";
+		};
+		84429C622E436A7F00E3F73C /* Base */ = {
+			isa = PBXGroup;
+			children = (
+				84429C632E436A8B00E3F73C /* HTTPMethod.swift */,
+				84429C652E436A9D00E3F73C /* Endpoint.swift */,
+				84429C672E436AAE00E3F73C /* APIError.swift */,
+			);
+			path = Base;
+			sourceTree = "<group>";
+		};
+		84429C6B2E436AF800E3F73C /* App */ = {
+			isa = PBXGroup;
+			children = (
+				84429C6C2E436B0C00E3F73C /* Constants.swift */,
+				84429C6E2E436B2D00E3F73C /* Logger.swift */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		84429C762E436BE200E3F73C /* Router */ = {
+			isa = PBXGroup;
+			children = (
+				84429C772E436C4A00E3F73C /* ShoppingListRouter.swift */,
+			);
+			path = Router;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -308,17 +373,28 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				84429C752E436B7600E3F73C /* RequestBuilder.swift in Sources */,
+				84429C662E436A9E00E3F73C /* Endpoint.swift in Sources */,
+				84429C6D2E436B0E00E3F73C /* Constants.swift in Sources */,
 				84113CA92E42099400344A17 /* ShoppingListCell.swift in Sources */,
 				84113CA72E42093600344A17 /* ShoppingListViewModel.swift in Sources */,
+				84429C732E436B5E00E3F73C /* HTTPDataDownloader.swift in Sources */,
 				84113C952E41F0F700344A17 /* ALSLFramework.docc in Sources */,
 				84113C9F2E41F8AF00344A17 /* StorageProvider.swift in Sources */,
+				84429C7A2E436DAE00E3F73C /* ShoppingListAPIService.swift in Sources */,
 				84113CA32E41F99C00344A17 /* SLDataModel.xcdatamodeld in Sources */,
 				84113C962E41F0F700344A17 /* ShoppingListViewController.swift in Sources */,
 				84113CBD2E424C2600344A17 /* ShoppingListStorageService.swift in Sources */,
+				84429C682E436AB500E3F73C /* APIError.swift in Sources */,
 				84113CBA2E424B0400344A17 /* ShoppingItemModel.swift in Sources */,
 				84113CDF2E425CED00344A17 /* ShoppingListFactory.swift in Sources */,
 				84113CBF2E424DC700344A17 /* ModelEntityMapProtocol.swift in Sources */,
+				84429C6F2E436B2E00E3F73C /* Logger.swift in Sources */,
+				84429C782E436C5200E3F73C /* ShoppingListRouter.swift in Sources */,
+				84429C642E436A8C00E3F73C /* HTTPMethod.swift in Sources */,
 				84113CA52E4208AD00344A17 /* ShoppingListView.swift in Sources */,
+				84429C6A2E436AE000E3F73C /* JSONDecoder+Extension.swift in Sources */,
+				84429C712E436B4C00E3F73C /* HTTPClient.swift in Sources */,
 				84113CB72E421FE800344A17 /* AddItemView.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;

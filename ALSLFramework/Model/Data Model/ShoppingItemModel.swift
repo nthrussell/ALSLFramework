@@ -7,7 +7,7 @@
 import Foundation
 import CoreData
 
-internal struct ShoppingItemModel {
+internal struct ShoppingItemModel: Codable {
     var name: String
     var quantity: Int
     var note: String?

@@ -60,7 +60,7 @@ final class ShoppingListViewController: UIViewController {
             try viewModel.getAllItems()
             shoppingListView.tableView.reloadData()
         } catch {
-            print("Could not getAllItems: \(error)")
+            Logger.log("Could not getAllItems: \(error)")
         }
     }
 }
@@ -93,7 +93,7 @@ extension ShoppingListViewController {
             guard let self = self else { return }
             
             if (newItem.name.isEmpty) || (newItem.quantity == 0) {
-                print("name or quantity can not be empty")
+                Logger.log("name or quantity can not be empty")
                 return
             }
             
@@ -135,16 +135,16 @@ extension ShoppingListViewController {
         do {
             try viewModel.saveItem(data: item)
         } catch {
-            print("Could not save item: \(error)")
+            Logger.log("Could not save item: \(error)")
         }
     }
     
     private func handleUpdateItem(oldItem: ShoppingItemModel, newItem: ShoppingItemModel) {
-        print("update item clicked")
+        Logger.log("update item clicked")
         do {
             try viewModel.updateItem(oldData: oldItem, newData: newItem)
         } catch {
-            print("Could not update item: \(error)")
+            Logger.log("Could not update item: \(error)")
         }
     }
 
