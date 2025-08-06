@@ -18,6 +18,25 @@ internal class ShoppingListView: UIView {
         return searchbar
     }()
     
+    private(set) lazy var itemBoughtLabel:UILabel = {
+       let label = UILabel()
+        label.font = UIFont.boldSystemFont(ofSize: 18)
+        label.textAlignment = .left
+        label.textColor = .black
+        label.numberOfLines = 2
+        label.text = "Show Bought Items:"
+        label.translatesAutoresizingMaskIntoConstraints = false
+        return label
+    }()
+    
+    private(set) lazy var switchButton: UISwitch = {
+        let switchButton = UISwitch()
+        switchButton.isEnabled = true
+        switchButton.addTarget(self, action: #selector(switchValueChanged(_:)), for: .valueChanged)
+        switchButton.translatesAutoresizingMaskIntoConstraints = false
+        return switchButton
+    }()
+    
     private(set) lazy var tableView:UITableView = {
         let tableView = UITableView()
         tableView.dataSource = self
@@ -29,6 +48,7 @@ internal class ShoppingListView: UIView {
     
     var viewModel: ShoppingListViewModel!
     var onTapEdit: ((ShoppingItemModel) -> Void)?
+    var cancellable = Set<AnyCancellable>()
     
     init(frame: CGRect = .zero, viewModel: ShoppingListViewModel) {
         self.viewModel = viewModel
@@ -36,9 +56,12 @@ internal class ShoppingListView: UIView {
         backgroundColor = .white
         
         addSubview(searchBar)
+        addSubview(itemBoughtLabel)
+        addSubview(switchButton)
         addSubview(tableView)
         
         setupLayout()
+        observePurchasedItems()
     }
     
     required init?(coder: NSCoder) {
@@ -55,7 +78,19 @@ internal class ShoppingListView: UIView {
         ])
         
         NSLayoutConstraint.activate([
-            tableView.topAnchor.constraint(equalTo: searchBar.bottomAnchor, constant: 10),
+            itemBoughtLabel.topAnchor.constraint(equalTo: searchBar.bottomAnchor, constant: 10),
+            itemBoughtLabel.leftAnchor.constraint(equalTo: leftAnchor, constant: 16),
+            itemBoughtLabel.widthAnchor.constraint(equalToConstant: 200)
+        ])
+        
+        NSLayoutConstraint.activate([
+            switchButton.topAnchor.constraint(equalTo: searchBar.bottomAnchor, constant: 10),
+            switchButton.leftAnchor.constraint(equalTo: itemBoughtLabel.rightAnchor, constant: 16),
+            switchButton.centerYAnchor.constraint(equalTo: itemBoughtLabel.centerYAnchor)
+        ])
+        
+        NSLayoutConstraint.activate([
+            tableView.topAnchor.constraint(equalTo: itemBoughtLabel.bottomAnchor, constant: 10),
             tableView.leftAnchor.constraint(equalTo: leftAnchor),
             tableView.rightAnchor.constraint(equalTo: rightAnchor),
             tableView.bottomAnchor.constraint(equalTo: safeAreaLayoutGuide.bottomAnchor)
@@ -63,10 +98,26 @@ internal class ShoppingListView: UIView {
     }
 }
 
+extension ShoppingListView {
+    @objc private func switchValueChanged(_ sender: UISwitch) {
+        let switchState = sender.isOn
+        viewModel?.showPurchasedItems = switchState
+    }
+    
+    func observePurchasedItems() {
+        viewModel?.$showPurchasedItems
+            .receive(on: DispatchQueue.main)
+            .sink { [weak self] _ in
+                self?.tableView.reloadData()
+            }
+            .store(in: &cancellable)
+    }
+}
+
 extension ShoppingListView: UITableViewDataSource {
     func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
         guard let viewModel = viewModel else { return 0 }
-        return viewModel.itemArray.count
+        return viewModel.displayedItems.count
     }
     
     func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
@@ -76,7 +127,7 @@ extension ShoppingListView: UITableViewDataSource {
         ) as! ShoppingListCell
         
         guard let viewModel = viewModel else { return cell }
-        let data = viewModel.itemArray[indexPath.row]
+        let data = viewModel.displayedItems[indexPath.row]
         
         cell.nameLabel.text = data.name
         cell.quantityLabel.text = "Qty: \(data.quantity)"
@@ -132,4 +183,38 @@ extension ShoppingListView: UISearchBarDelegate {
     func searchBar(_ searchBar: UISearchBar, textDidChange textSearched: String) {
         
     }
+}
+
+#Preview {
+    let vm = ShoppingListViewModel()
+    let item1 = ShoppingItemModel(
+        name: "Item is very big item",
+        quantity: 2,
+        note: "some very important note some very important note some very important note",
+        isBought: false,
+        buyingDate: Date()
+    )
+    let item2 = ShoppingItemModel(
+        name: "Item is small big",
+        quantity: 2,
+        note: "some very important note some very important note some very important note",
+        isBought: true,
+        buyingDate: Date()
+    )
+    let item3 = ShoppingItemModel(
+        name: "Item is medium item",
+        quantity: 2,
+        note: "some very important note some very important note some very important note",
+        isBought: false,
+        buyingDate: Date()
+    )
+    let item4 = ShoppingItemModel(
+        name: "Item is super item",
+        quantity: 2,
+        note: "some very important note some very important note some very important note",
+        isBought: true,
+        buyingDate: Date()
+    )
+    vm.itemArray = [item1, item2, item3, item4]
+    return ShoppingListView(viewModel: vm)
 }

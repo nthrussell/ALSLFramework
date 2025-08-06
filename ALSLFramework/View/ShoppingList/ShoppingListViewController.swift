@@ -75,6 +75,7 @@ extension ShoppingListViewController {
         
         if let item = item {
             addItemView.nameTextField.text = item.name
+            addItemView.quantity = item.quantity
             addItemView.quantityLabel.text = "Quantity: \(item.quantity)"
             addItemView.noteTextField.text = item.note
             addItemView.boughtSwitch.isOn = item.isBought
@@ -90,6 +91,12 @@ extension ShoppingListViewController {
         
         addItemView.onAddTapped = { [weak self] newItem in
             guard let self = self else { return }
+            
+            if (newItem.name.isEmpty) || (newItem.quantity == 0) {
+                print("name or quantity can not be empty")
+                return
+            }
+            
             dismissAddItemView()
 
             if let oldItem = item {

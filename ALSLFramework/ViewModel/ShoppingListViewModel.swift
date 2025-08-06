@@ -12,6 +12,11 @@ internal final class ShoppingListViewModel {
     var storageService: ShoppingListStorageService
     
     @Published var itemArray = [ShoppingItemModel]()
+    @Published var showPurchasedItems = false
+    
+    var displayedItems: [ShoppingItemModel] {
+        return showPurchasedItems ? itemArray : itemArray.filter { !$0.isBought }
+    }
     
     init(storageService: ShoppingListStorageService = DefaultShoppingListStorageService()) {
         self.storageService = storageService

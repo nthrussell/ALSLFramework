@@ -28,7 +28,7 @@ internal class AddItemView: UIView {
     
     private(set) lazy var quantityLabel: UILabel = {
         let label = UILabel()
-        label.text = "Quantity: 1"
+        label.text = "Quantity: 0"
         label.textColor = .white
         label.translatesAutoresizingMaskIntoConstraints = false
         return label
@@ -54,7 +54,7 @@ internal class AddItemView: UIView {
     
     private(set) lazy var boughtSwitch: UISwitch = {
         let switchControl = UISwitch()
-        switchControl.isOn = false
+        switchControl.isOn = true
         switchControl.translatesAutoresizingMaskIntoConstraints = false
         return switchControl
     }()
@@ -100,7 +100,7 @@ internal class AddItemView: UIView {
     
     var buyingDate: Date = Date()
     
-    private var quantity: Int = 1
+    var quantity: Int = 0
     var onAddTapped: ((ShoppingItemModel) -> Void)?
     var onCloseTapped: (() -> Void)?
         

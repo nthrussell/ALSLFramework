@@ -52,9 +52,3 @@ internal class DefaultShoppingListStorageService: ShoppingListStorageService {
         storageProvider.delete(name: data.name)
     }
 }
-
-extension DefaultShoppingListStorageService {
-    private func updateEntity(_ entity: ShoppingList, with model: ShoppingItemModel) {
-        entity.name = model.name
-    }
-}

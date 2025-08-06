@@ -136,37 +136,3 @@ internal class ShoppingListCell: UITableViewCell {
         ])
     }
 }
-
-#Preview {
-    let vm = ShoppingListViewModel()
-    let item1 = ShoppingItemModel(
-        name: "Item is very big item",
-        quantity: 2,
-        note: "some very important note some very important note some very important note",
-        isBought: false,
-        buyingDate: Date()
-    )
-    let item2 = ShoppingItemModel(
-        name: "Item is small big",
-        quantity: 2,
-        note: "some very important note some very important note some very important note",
-        isBought: true,
-        buyingDate: Date()
-    )
-    let item3 = ShoppingItemModel(
-        name: "Item is medium item",
-        quantity: 2,
-        note: "some very important note some very important note some very important note",
-        isBought: false,
-        buyingDate: Date()
-    )
-    let item4 = ShoppingItemModel(
-        name: "Item is super item",
-        quantity: 2,
-        note: "some very important note some very important note some very important note",
-        isBought: true,
-        buyingDate: Date()
-    )
-    vm.itemArray = [item1, item2, item3, item4]
-    return ShoppingListView(viewModel: vm)
-}
