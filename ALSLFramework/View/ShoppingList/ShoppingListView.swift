@@ -18,21 +18,40 @@ internal class ShoppingListView: UIView {
         return searchbar
     }()
     
-    private(set) lazy var itemBoughtLabel:UILabel = {
+    private(set) lazy var boughtItemLabel:UILabel = {
        let label = UILabel()
         label.font = UIFont.boldSystemFont(ofSize: 18)
         label.textAlignment = .left
         label.textColor = .black
         label.numberOfLines = 2
-        label.text = "Show Bought Items:"
+        label.text = "Bought Items:"
         label.translatesAutoresizingMaskIntoConstraints = false
         return label
     }()
     
-    private(set) lazy var switchButton: UISwitch = {
+    private(set) lazy var boughtSwitchButton: UISwitch = {
         let switchButton = UISwitch()
         switchButton.isEnabled = true
-        switchButton.addTarget(self, action: #selector(switchValueChanged(_:)), for: .valueChanged)
+        switchButton.addTarget(self, action: #selector(boughtSwitchValueChanged(_:)), for: .valueChanged)
+        switchButton.translatesAutoresizingMaskIntoConstraints = false
+        return switchButton
+    }()
+    
+    private(set) lazy var sortLabel:UILabel = {
+       let label = UILabel()
+        label.font = UIFont.boldSystemFont(ofSize: 18)
+        label.textAlignment = .left
+        label.textColor = .black
+        label.numberOfLines = 2
+        label.text = "Sory by ascending:"
+        label.translatesAutoresizingMaskIntoConstraints = false
+        return label
+    }()
+    
+    private(set) lazy var sortSwitchButton: UISwitch = {
+        let switchButton = UISwitch()
+        switchButton.isEnabled = true
+        switchButton.addTarget(self, action: #selector(sortSwitchValueChanged(_:)), for: .valueChanged)
         switchButton.translatesAutoresizingMaskIntoConstraints = false
         return switchButton
     }()
@@ -56,10 +75,12 @@ internal class ShoppingListView: UIView {
         backgroundColor = .white
         
         addSubview(searchBar)
-        addSubview(itemBoughtLabel)
-        addSubview(switchButton)
+        addSubview(boughtItemLabel)
+        addSubview(boughtSwitchButton)
+        addSubview(sortLabel)
+        addSubview(sortSwitchButton)
         addSubview(tableView)
-        
+       
         setupLayout()
         reloadPublisher()
     }
@@ -78,19 +99,31 @@ internal class ShoppingListView: UIView {
         ])
         
         NSLayoutConstraint.activate([
-            itemBoughtLabel.topAnchor.constraint(equalTo: searchBar.bottomAnchor, constant: 10),
-            itemBoughtLabel.leftAnchor.constraint(equalTo: leftAnchor, constant: 16),
-            itemBoughtLabel.widthAnchor.constraint(equalToConstant: 200)
+            boughtItemLabel.topAnchor.constraint(equalTo: searchBar.bottomAnchor, constant: 10),
+            boughtItemLabel.leftAnchor.constraint(equalTo: leftAnchor, constant: 16),
+            boughtItemLabel.widthAnchor.constraint(equalToConstant: 100),
+            boughtItemLabel.heightAnchor.constraint(equalToConstant: 80),
         ])
         
         NSLayoutConstraint.activate([
-            switchButton.topAnchor.constraint(equalTo: searchBar.bottomAnchor, constant: 10),
-            switchButton.leftAnchor.constraint(equalTo: itemBoughtLabel.rightAnchor, constant: 16),
-            switchButton.centerYAnchor.constraint(equalTo: itemBoughtLabel.centerYAnchor)
+            boughtSwitchButton.leftAnchor.constraint(equalTo: boughtItemLabel.rightAnchor, constant: 16),
+            boughtSwitchButton.centerYAnchor.constraint(equalTo: boughtItemLabel.centerYAnchor)
         ])
         
         NSLayoutConstraint.activate([
-            tableView.topAnchor.constraint(equalTo: itemBoughtLabel.bottomAnchor, constant: 10),
+            sortLabel.topAnchor.constraint(equalTo: searchBar.bottomAnchor, constant: 10),
+            sortLabel.leftAnchor.constraint(equalTo: boughtSwitchButton.rightAnchor, constant: 16),
+            sortLabel.widthAnchor.constraint(equalToConstant: 100),
+            sortLabel.heightAnchor.constraint(equalToConstant: 80),
+        ])
+        
+        NSLayoutConstraint.activate([
+            sortSwitchButton.leftAnchor.constraint(equalTo: sortLabel.rightAnchor, constant: 16),
+            sortSwitchButton.centerYAnchor.constraint(equalTo: boughtItemLabel.centerYAnchor)
+        ])
+        
+        NSLayoutConstraint.activate([
+            tableView.topAnchor.constraint(equalTo: boughtItemLabel.bottomAnchor, constant: 10),
             tableView.leftAnchor.constraint(equalTo: leftAnchor),
             tableView.rightAnchor.constraint(equalTo: rightAnchor),
             tableView.bottomAnchor.constraint(equalTo: safeAreaLayoutGuide.bottomAnchor)
@@ -99,9 +132,14 @@ internal class ShoppingListView: UIView {
 }
 
 extension ShoppingListView {
-    @objc private func switchValueChanged(_ sender: UISwitch) {
+    @objc private func boughtSwitchValueChanged(_ sender: UISwitch) {
         let switchState = sender.isOn
         viewModel?.showPurchasedItems = switchState
+    }
+    
+    @objc private func sortSwitchValueChanged(_ sender: UISwitch) {
+        let switchState = sender.isOn
+        viewModel?.sortAscending = switchState
     }
     
     func reloadPublisher() {

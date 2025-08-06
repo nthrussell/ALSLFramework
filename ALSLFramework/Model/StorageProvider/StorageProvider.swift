@@ -92,7 +92,7 @@ extension StorageProvider {
 extension StorageProvider {
     func getAllData() -> [ShoppingList] {
         let fetchRequest: NSFetchRequest<ShoppingList> = ShoppingList.fetchRequest()
-        fetchRequest.sortDescriptors = [NSSortDescriptor(key: "name", ascending: true)]
+        fetchRequest.sortDescriptors = [NSSortDescriptor(key: "buyingDate", ascending: true)]
         
         do {
             return try persistentContainer.viewContext.fetch(fetchRequest)

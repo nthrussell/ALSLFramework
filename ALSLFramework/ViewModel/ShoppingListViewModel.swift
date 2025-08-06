@@ -12,24 +12,35 @@ internal final class ShoppingListViewModel {
     var storageService: ShoppingListStorageService
     
     @Published var itemArray = [ShoppingItemModel]()
-    @Published var showPurchasedItems = false
     @Published var searchText: String = ""
+    @Published var showPurchasedItems = false
+    @Published var sortAscending = true
     
     var displayedItems: [ShoppingItemModel] {
         let filteredItems = showPurchasedItems ? itemArray : itemArray.filter { !$0.isBought }
         
-        guard !searchText.isEmpty else { return filteredItems }
+        let searchedItems: [ShoppingItemModel]
+        if searchText.isEmpty {
+            searchedItems = filteredItems
+        } else {
+            let query = searchText.lowercased()
+            searchedItems = filteredItems.filter {
+                $0.name.lowercased().contains(query) ||
+                ($0.note?.lowercased().contains(query) ?? false)
+            }
+        }
         
-        let searchLowercased = searchText.lowercased()
-        return filteredItems.filter {
-            $0.name.lowercased().contains(searchLowercased) ||
-            ($0.note?.lowercased().contains(searchLowercased) ?? false)
+        return searchedItems.sorted {
+            guard let date1 = $0.buyingDate, let date2 = $1.buyingDate else {
+                return sortAscending
+            }
+            return sortAscending ? date1 < date2 : date1 > date2
         }
     }
     
     var reloadPublisher: AnyPublisher<Void, Never> {
-        Publishers.CombineLatest($showPurchasedItems, $searchText)
-            .map { _ in () } 
+        Publishers.CombineLatest3($showPurchasedItems, $searchText, $sortAscending)
+            .map { _ in () }
             .eraseToAnyPublisher()
     }
     
