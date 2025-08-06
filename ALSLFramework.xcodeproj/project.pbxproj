@@ -32,6 +32,7 @@
 		84429C752E436B7600E3F73C /* RequestBuilder.swift in Sources */ = {isa = PBXBuildFile; fileRef = 84429C742E436B7500E3F73C /* RequestBuilder.swift */; };
 		84429C782E436C5200E3F73C /* ShoppingListRouter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 84429C772E436C4A00E3F73C /* ShoppingListRouter.swift */; };
 		84429C7A2E436DAE00E3F73C /* ShoppingListAPIService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 84429C792E436DA400E3F73C /* ShoppingListAPIService.swift */; };
+		84429C7D2E43720500E3F73C /* ShoppingListRepositoryService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 84429C7C2E43720100E3F73C /* ShoppingListRepositoryService.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -71,6 +72,7 @@
 		84429C742E436B7500E3F73C /* RequestBuilder.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RequestBuilder.swift; sourceTree = "<group>"; };
 		84429C772E436C4A00E3F73C /* ShoppingListRouter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShoppingListRouter.swift; sourceTree = "<group>"; };
 		84429C792E436DA400E3F73C /* ShoppingListAPIService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShoppingListAPIService.swift; sourceTree = "<group>"; };
+		84429C7C2E43720100E3F73C /* ShoppingListRepositoryService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShoppingListRepositoryService.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -209,6 +211,7 @@
 			children = (
 				84113CBC2E424C1C00344A17 /* ShoppingListStorageService.swift */,
 				84429C792E436DA400E3F73C /* ShoppingListAPIService.swift */,
+				84429C7C2E43720100E3F73C /* ShoppingListRepositoryService.swift */,
 			);
 			path = Services;
 			sourceTree = "<group>";
@@ -384,6 +387,7 @@
 				84429C7A2E436DAE00E3F73C /* ShoppingListAPIService.swift in Sources */,
 				84113CA32E41F99C00344A17 /* SLDataModel.xcdatamodeld in Sources */,
 				84113C962E41F0F700344A17 /* ShoppingListViewController.swift in Sources */,
+				84429C7D2E43720500E3F73C /* ShoppingListRepositoryService.swift in Sources */,
 				84113CBD2E424C2600344A17 /* ShoppingListStorageService.swift in Sources */,
 				84429C682E436AB500E3F73C /* APIError.swift in Sources */,
 				84113CBA2E424B0400344A17 /* ShoppingItemModel.swift in Sources */,

@@ -202,10 +202,12 @@ extension ShoppingListView: UITableViewDelegate {
         guard let viewModel = viewModel else { return }
         let data = viewModel.displayedItems[indexPath.row]
 
-        do {
-            try viewModel.deleteItem(data: data)
-        } catch {
-            Logger.log("Deleting data error: \(error)")
+        Task {
+            do {
+                try await viewModel.deleteItem(data: data)
+            } catch {
+                Logger.log("Deleting data error: \(error)")
+            }
         }
     }
     

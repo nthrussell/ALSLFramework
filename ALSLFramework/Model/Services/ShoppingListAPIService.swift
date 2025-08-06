@@ -7,8 +7,8 @@
 
 protocol ShoppingListAPIService {
     func fetchShoppingItems() async throws -> [ShoppingItemModel]
-    func uploadShoppingItems(_ items: [ShoppingItemModel]) async throws
-    func deleteShoppingItem(_ item: ShoppingItemModel) async throws
+    func uploadShoppingItems(_ items: [ShoppingItemModel]) async throws -> Bool
+    func deleteShoppingItem(_ item: ShoppingItemModel) async throws -> Bool
 }
 
 class DefaultShoppingListAPIService: ShoppingListAPIService {
@@ -24,13 +24,15 @@ class DefaultShoppingListAPIService: ShoppingListAPIService {
         return response
     }
     
-    func uploadShoppingItems(_ items: [ShoppingItemModel]) async throws {
+    func uploadShoppingItems(_ items: [ShoppingItemModel]) async throws -> Bool {
         let router = ShoppingListRouter.uploadShoppingItems(items)
-        let _ = try await client.request(with: router)
+        let response: Bool = try await client.request(with: router)
+        return response
     }
     
-    func deleteShoppingItem(_ item: ShoppingItemModel) async throws {
+    func deleteShoppingItem(_ item: ShoppingItemModel) async throws -> Bool {
         let router = ShoppingListRouter.deleteShoppingItem(item)
-        let _ = try await client.request(with: router)
+        let response: Bool = try await client.request(with: router)
+        return response
     }
 }

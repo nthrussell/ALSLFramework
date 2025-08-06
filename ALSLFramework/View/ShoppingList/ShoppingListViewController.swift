@@ -56,11 +56,13 @@ final class ShoppingListViewController: UIViewController {
     }
     
     @objc private func getAllItems() {
-        do {
-            try viewModel.getAllItems()
-            shoppingListView.tableView.reloadData()
-        } catch {
-            Logger.log("Could not getAllItems: \(error)")
+        Task {
+            do {
+                try await viewModel.getAllItems()
+                shoppingListView.tableView.reloadData()
+            } catch {
+                Logger.log("Could not getAllItems: \(error)")
+            }
         }
     }
 }
@@ -132,19 +134,22 @@ extension ShoppingListViewController {
     }
     
     private func handleAddItem(item: ShoppingItemModel) {
-        do {
-            try viewModel.saveItem(data: item)
-        } catch {
-            Logger.log("Could not save item: \(error)")
+        Task {
+            do {
+                try await viewModel.saveItem(data: item)
+            } catch {
+                Logger.log("Could not save item: \(error)")
+            }
         }
     }
     
     private func handleUpdateItem(oldItem: ShoppingItemModel, newItem: ShoppingItemModel) {
-        Logger.log("update item clicked")
-        do {
-            try viewModel.updateItem(oldData: oldItem, newData: newItem)
-        } catch {
-            Logger.log("Could not update item: \(error)")
+        Task {
+            do {
+                try await viewModel.updateItem(oldData: oldItem, newData: newItem)
+            } catch {
+                Logger.log("Could not update item: \(error)")
+            }
         }
     }
 

@@ -9,12 +9,15 @@ import Foundation
 import Combine
 
 internal final class ShoppingListViewModel {
-    var storageService: ShoppingListStorageService
+    private let repository: ShoppingListRepositoryService
     
     @Published var itemArray = [ShoppingItemModel]()
     @Published var searchText: String = ""
     @Published var showPurchasedItems = false
     @Published var sortAscending = true
+    
+    @Published var isLoading = false
+    @Published var error: Error?
     
     var displayedItems: [ShoppingItemModel] {
         let filteredItems = showPurchasedItems ? itemArray : itemArray.filter { !$0.isBought }
@@ -46,25 +49,58 @@ internal final class ShoppingListViewModel {
     
     var cancellable = Set<AnyCancellable>()
     
-    
-    init(storageService: ShoppingListStorageService = DefaultShoppingListStorageService()) {
-        self.storageService = storageService
+    init(repository: ShoppingListRepositoryService = DefaultShoppingListRepositoryService()) {
+        self.repository = repository
     }
     
-    func getAllItems() throws {
-        let allData = try storageService.fetchAll()
-        itemArray = allData
+    func getAllItems() async throws {
+        isLoading = true
+        error = nil
+        
+        do {
+            itemArray = try await repository.fetchItems()
+        } catch {
+            self.error = error
+        }
+        
+        isLoading = false
     }
     
-    func saveItem(data: ShoppingItemModel) throws {
-        try storageService.saveData(data: data)
+    func saveItem(data: ShoppingItemModel) async throws {
+        do {
+            try await repository.saveItem(data)
+            try await getAllItems()
+        } catch {
+            self.error = error
+        }
     }
     
-    func updateItem(oldData: ShoppingItemModel, newData: ShoppingItemModel) throws {
-        try storageService.updateData(oldData: oldData, newData: newData)
+    func updateItem(oldData: ShoppingItemModel, newData: ShoppingItemModel) async throws {
+        do {
+            try await repository.updateItem(oldItem: oldData, newItem: newData)
+            try await getAllItems()
+        } catch {
+            self.error = error
+        }
     }
     
-    func deleteItem(data: ShoppingItemModel) throws {
-        try storageService.deleteFromList(data: data)
+    func deleteItem(data: ShoppingItemModel) async throws {
+        do {
+            try await repository.deleteItem(data)
+            try await getAllItems()
+        } catch {
+            self.error = error
+        }
+    }
+    
+    func syncWithRemote() async {
+        isLoading = true
+        do {
+            try await repository.syncWithRemote()
+            try await getAllItems()
+        } catch {
+            self.error = error
+        }
+        isLoading = false
     }
 }
