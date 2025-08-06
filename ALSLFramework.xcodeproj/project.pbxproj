@@ -8,7 +8,6 @@
 
 /* Begin PBXBuildFile section */
 		84113C3E2E41EF1D00344A17 /* ALSLFramework.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 84113C322E41EF1D00344A17 /* ALSLFramework.framework */; };
-		84113C952E41F0F700344A17 /* ALSLFramework.docc in Sources */ = {isa = PBXBuildFile; fileRef = 84113C922E41F0F700344A17 /* ALSLFramework.docc */; };
 		84113C962E41F0F700344A17 /* ShoppingListViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 84113C932E41F0F700344A17 /* ShoppingListViewController.swift */; };
 		84113C992E41F0FA00344A17 /* ALSLFrameworkTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 84113C972E41F0FA00344A17 /* ALSLFrameworkTests.swift */; };
 		84113C9F2E41F8AF00344A17 /* StorageProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = 84113C9E2E41F8AE00344A17 /* StorageProvider.swift */; };
@@ -38,6 +37,7 @@
 		84429C842E4390E200E3F73C /* MockAPIService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 84429C832E4390E100E3F73C /* MockAPIService.swift */; };
 		84429C862E43910600E3F73C /* MockRepository.swift in Sources */ = {isa = PBXBuildFile; fileRef = 84429C852E43910500E3F73C /* MockRepository.swift */; };
 		84429C882E43944B00E3F73C /* ShoppingListViewTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 84429C872E43944A00E3F73C /* ShoppingListViewTests.swift */; };
+		84429C8A2E439A9200E3F73C /* README.docc in Sources */ = {isa = PBXBuildFile; fileRef = 84429C892E439A9200E3F73C /* README.docc */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -53,7 +53,6 @@
 /* Begin PBXFileReference section */
 		84113C322E41EF1D00344A17 /* ALSLFramework.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = ALSLFramework.framework; sourceTree = BUILT_PRODUCTS_DIR; };
 		84113C3D2E41EF1D00344A17 /* ALSLFrameworkTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = ALSLFrameworkTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
-		84113C922E41F0F700344A17 /* ALSLFramework.docc */ = {isa = PBXFileReference; lastKnownFileType = folder.documentationcatalog; path = ALSLFramework.docc; sourceTree = "<group>"; };
 		84113C932E41F0F700344A17 /* ShoppingListViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShoppingListViewController.swift; sourceTree = "<group>"; };
 		84113C972E41F0FA00344A17 /* ALSLFrameworkTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ALSLFrameworkTests.swift; sourceTree = "<group>"; };
 		84113C9E2E41F8AE00344A17 /* StorageProvider.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StorageProvider.swift; sourceTree = "<group>"; };
@@ -83,6 +82,7 @@
 		84429C832E4390E100E3F73C /* MockAPIService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MockAPIService.swift; sourceTree = "<group>"; };
 		84429C852E43910500E3F73C /* MockRepository.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MockRepository.swift; sourceTree = "<group>"; };
 		84429C872E43944A00E3F73C /* ShoppingListViewTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShoppingListViewTests.swift; sourceTree = "<group>"; };
+		84429C892E439A9200E3F73C /* README.docc */ = {isa = PBXFileReference; lastKnownFileType = folder.documentationcatalog; path = README.docc; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -131,7 +131,7 @@
 				84113C9B2E41F10A00344A17 /* View */,
 				84113C9A2E41F10000344A17 /* ViewModel */,
 				84113CA02E41F8E100344A17 /* Resources */,
-				84113C922E41F0F700344A17 /* ALSLFramework.docc */,
+				84429C892E439A9200E3F73C /* README.docc */,
 			);
 			path = ALSLFramework;
 			sourceTree = "<group>";
@@ -405,7 +405,6 @@
 				84113CA92E42099400344A17 /* ShoppingListCell.swift in Sources */,
 				84113CA72E42093600344A17 /* ShoppingListViewModel.swift in Sources */,
 				84429C732E436B5E00E3F73C /* HTTPDataDownloader.swift in Sources */,
-				84113C952E41F0F700344A17 /* ALSLFramework.docc in Sources */,
 				84113C9F2E41F8AF00344A17 /* StorageProvider.swift in Sources */,
 				84429C7A2E436DAE00E3F73C /* ShoppingListAPIService.swift in Sources */,
 				84113CA32E41F99C00344A17 /* SLDataModel.xcdatamodeld in Sources */,
@@ -415,6 +414,7 @@
 				84429C682E436AB500E3F73C /* APIError.swift in Sources */,
 				84113CBA2E424B0400344A17 /* ShoppingItemModel.swift in Sources */,
 				84113CDF2E425CED00344A17 /* ShoppingListFactory.swift in Sources */,
+				84429C8A2E439A9200E3F73C /* README.docc in Sources */,
 				84113CBF2E424DC700344A17 /* ModelEntityMapProtocol.swift in Sources */,
 				84429C6F2E436B2E00E3F73C /* Logger.swift in Sources */,
 				84429C782E436C5200E3F73C /* ShoppingListRouter.swift in Sources */,
